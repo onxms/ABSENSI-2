@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pengajuan Izin - Nustech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#b2c5ff",
+              "on-surface": "#191c1e",
+              "inverse-surface": "#2d3133",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#e0e3e5",
+              "surface": "#f7f9fb",
+              "primary-fixed": "#dae2ff",
+              "outline": "#737785",
+              "secondary-fixed-dim": "#b9c8da",
+              "surface-dim": "#d8dadc",
+              "tertiary-fixed": "#ffdf9a",
+              "on-secondary-fixed-variant": "#3a4857",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-background": "#191c1e",
+              "on-tertiary-fixed-variant": "#5a4300",
+              "tertiary-container": "#785a00",
+              "primary": "#0040a1",
+              "on-primary-fixed": "#001847",
+              "on-surface-variant": "#424654",
+              "surface-container-lowest": "#ffffff",
+              "secondary": "#526070",
+              "on-secondary-fixed": "#0e1d2a",
+              "tertiary-fixed-dim": "#f7be1d",
+              "error": "#ba1a1a",
+              "surface-container": "#eceef0",
+              "secondary-fixed": "#d5e4f7",
+              "on-primary-container": "#ccd8ff",
+              "primary-fixed-dim": "#b2c5ff",
+              "tertiary": "#5b4300",
+              "secondary-container": "#d5e4f7",
+              "on-primary": "#ffffff",
+              "background": "#f7f9fb",
+              "surface-container-low": "#f2f4f6",
+              "surface-bright": "#f7f9fb",
+              "primary-container": "#0056d2",
+              "on-primary-fixed-variant": "#0040a1",
+              "surface-container-high": "#e6e8ea",
+              "outline-variant": "#c3c6d6",
+              "inverse-on-surface": "#eff1f3",
+              "surface-tint": "#0056d2",
+              "on-secondary-container": "#586676",
+              "on-error-container": "#93000a",
+              "on-tertiary-fixed": "#251a00",
+              "on-secondary": "#ffffff",
+              "on-tertiary-container": "#ffd36f",
+              "surface-container-highest": "#e0e3e5"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none flex justify-between items-center px-6 h-20 w-full">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-blue-50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline font-bold tracking-tight text-2xl text-blue-800 dark:text-blue-200">Pengajuan Izin</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a male employee with a friendly expression in a modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkky2eqYpTLxlFcgkth83ceR3I5G6NZDwbEfwjbZ-KvdnwaQ7Mput9uMWRRcWZJ7WgO2oJr1_hrJD9t1AzpjBmmHoy24rosMohyBAnH2FgjYf7fZzp7gAfqyEAXXaG2W8lC9Fi2knGWaMgY2CrlV8ucueM9Y3Ljn9lTYru0EhwtDW49eIs9TK7S6YlXf_Qn8U8um7fWHV_NNj8kcgkwPxz8O1s87xXUf0-VcH2qlWlDktrbmtSiZQ8AHTFUvCt7ZfApp022ThNgI5q"/>
+</div>
+</div>
+</header>
+<main class="pt-28 pb-32 px-6 max-w-2xl mx-auto">
+<!-- Summary/Status Section (Asymmetric Header) -->
+<section class="mb-10 flex justify-between items-end">
+<div class="space-y-1">
+<p class="font-label text-xs uppercase tracking-widest text-outline font-semibold">Sisa Kuota Cuti Tahunan</p>
+<h2 class="font-headline text-5xl font-extrabold text-primary">12 <span class="text-xl font-medium text-secondary">Hari</span></h2>
+</div>
+<div class="bg-tertiary-fixed px-4 py-2 rounded-full mb-1">
+<p class="font-label text-[11px] font-bold uppercase tracking-wider text-on-tertiary-fixed-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">stars</span>
+                    Status: Aktif
+                </p>
+</div>
+</section>
+<!-- Leave Type Selection -->
+<form class="space-y-8">
+<div class="space-y-4">
+<label class="font-headline font-bold text-lg text-on-surface block">Pilih Jenis Izin</label>
+<div class="grid grid-cols-3 gap-4">
+<!-- Sakit -->
+<label class="cursor-pointer group">
+<input checked="" class="hidden peer" name="leave_type" type="radio"/>
+<div class="flex flex-col items-center gap-3 p-6 rounded-[2rem] bg-surface-container-low border-2 border-transparent peer-checked:border-primary peer-checked:bg-surface-container-lowest transition-all duration-300">
+<div class="w-12 h-12 flex items-center justify-center rounded-2xl bg-error-container text-on-error-container group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">medical_services</span>
+</div>
+<span class="font-label text-sm font-semibold">Sakit</span>
+</div>
+</label>
+<!-- Cuti -->
+<label class="cursor-pointer group">
+<input class="hidden peer" name="leave_type" type="radio"/>
+<div class="flex flex-col items-center gap-3 p-6 rounded-[2rem] bg-surface-container-low border-2 border-transparent peer-checked:border-primary peer-checked:bg-surface-container-lowest transition-all duration-300">
+<div class="w-12 h-12 flex items-center justify-center rounded-2xl bg-secondary-fixed text-on-secondary-fixed-variant group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">event_available</span>
+</div>
+<span class="font-label text-sm font-semibold">Cuti</span>
+</div>
+</label>
+<!-- Izin -->
+<label class="cursor-pointer group">
+<input class="hidden peer" name="leave_type" type="radio"/>
+<div class="flex flex-col items-center gap-3 p-6 rounded-[2rem] bg-surface-container-low border-2 border-transparent peer-checked:border-primary peer-checked:bg-surface-container-lowest transition-all duration-300">
+<div class="w-12 h-12 flex items-center justify-center rounded-2xl bg-tertiary-fixed text-on-tertiary-fixed-variant group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">info</span>
+</div>
+<span class="font-label text-sm font-semibold">Izin</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Date Picker Section (Glassmorphism inspired) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-surface-container-low p-6 rounded-[2.5rem]">
+<div class="space-y-3">
+<label class="font-label text-xs font-bold uppercase tracking-widest text-outline px-2">Tanggal Mulai</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border-none rounded-2xl p-4 font-headline font-semibold text-primary focus:ring-2 focus:ring-primary/20 transition-all cursor-pointer" type="date"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-primary pointer-events-none">calendar_today</span>
+</div>
+</div>
+<div class="space-y-3">
+<label class="font-label text-xs font-bold uppercase tracking-widest text-outline px-2">Tanggal Selesai</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border-none rounded-2xl p-4 font-headline font-semibold text-primary focus:ring-2 focus:ring-primary/20 transition-all cursor-pointer" type="date"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-primary pointer-events-none">calendar_today</span>
+</div>
+</div>
+</div>
+<!-- Reason TextArea -->
+<div class="space-y-4">
+<label class="font-headline font-bold text-lg text-on-surface block">Alasan / Keperluan</label>
+<textarea class="w-full bg-surface-container-high border-none rounded-[2rem] p-6 font-body text-on-surface placeholder:text-outline/60 focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all duration-300" placeholder="Tuliskan alasan pengajuan izin secara detail..." rows="4"></textarea>
+</div>
+<!-- Modern File Upload Area -->
+<div class="space-y-4">
+<label class="font-headline font-bold text-lg text-on-surface block">Dokumen Pendukung</label>
+<div class="relative border-2 border-dashed border-outline-variant rounded-[2.5rem] p-10 flex flex-col items-center justify-center gap-3 bg-white/40 hover:bg-white/80 transition-colors group cursor-pointer">
+<input class="absolute inset-0 opacity-0 cursor-pointer" type="file"/>
+<div class="w-16 h-16 rounded-full bg-primary-fixed flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">cloud_upload</span>
+</div>
+<div class="text-center">
+<p class="font-headline font-bold text-on-surface">Klik atau seret file ke sini</p>
+<p class="font-label text-xs text-outline mt-1">Format: JPG, PNG, PDF (Maks. 5MB)</p>
+</div>
+</div>
+</div>
+<!-- Submit Button (High-impact Gradient) -->
+<div class="pt-6">
+<button class="w-full py-5 rounded-[2rem] bg-gradient-to-r from-primary to-primary-container text-white font-headline font-extrabold text-lg shadow-xl shadow-primary/20 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-3" type="submit">
+<span class="material-symbols-outlined">send</span>
+                    Ajukan Sekarang
+                </button>
+</div>
+</form>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white/85 dark:bg-slate-950/85 backdrop-blur-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.03)] dark:shadow-none flex justify-around items-center px-4 pb-8 pt-4 rounded-t-[2rem] border-t border-slate-200/50 dark:border-slate-800/50">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5 hover:text-blue-500 dark:hover:text-blue-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5 hover:text-blue-500 dark:hover:text-blue-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">fingerprint</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest">Attendance</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-600 text-white rounded-2xl px-5 py-2.5 transition-all duration-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">event_busy</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest text-white">Leave</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5 hover:text-blue-500 dark:hover:text-blue-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">history</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest">History</span>
+</a>
+</nav>
+</body></html>

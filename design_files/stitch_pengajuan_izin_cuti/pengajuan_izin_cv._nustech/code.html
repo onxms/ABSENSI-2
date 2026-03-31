@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pengajuan Izin | CV. Nustech</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error": "#ba1a1a",
+              "surface-container-low": "#f2f4f6",
+              "on-primary-fixed": "#001847",
+              "on-surface-variant": "#424654",
+              "secondary-fixed": "#d5e4f7",
+              "outline-variant": "#c3c6d6",
+              "secondary": "#526070",
+              "primary": "#0040a1",
+              "primary-fixed-dim": "#b2c5ff",
+              "on-secondary-fixed": "#0e1d2a",
+              "tertiary-fixed-dim": "#f7be1d",
+              "surface-container": "#eceef0",
+              "on-error": "#ffffff",
+              "surface-dim": "#d8dadc",
+              "surface-container-high": "#e6e8ea",
+              "secondary-fixed-dim": "#b9c8da",
+              "primary-container": "#0056d2",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-container": "#ffd36f",
+              "surface-tint": "#0056d2",
+              "inverse-on-surface": "#eff1f3",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#dae2ff",
+              "on-secondary": "#ffffff",
+              "surface-container-highest": "#e0e3e5",
+              "surface": "#f7f9fb",
+              "surface-variant": "#e0e3e5",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#ffdf9a",
+              "inverse-primary": "#b2c5ff",
+              "tertiary": "#5b4300",
+              "on-error-container": "#93000a",
+              "on-secondary-container": "#586676",
+              "inverse-surface": "#2d3133",
+              "on-tertiary-fixed": "#251a00",
+              "on-primary-container": "#ccd8ff",
+              "on-primary-fixed-variant": "#0040a1",
+              "surface-bright": "#f7f9fb",
+              "background": "#f7f9fb",
+              "on-background": "#191c1e",
+              "on-surface": "#191c1e",
+              "on-tertiary-fixed-variant": "#5a4300",
+              "error-container": "#ffdad6",
+              "tertiary-container": "#785a00",
+              "on-secondary-fixed-variant": "#3a4857",
+              "secondary-container": "#d5e4f7",
+              "outline": "#737785"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        /* Hide scrollbar for aesthetic purity */
+        ::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/85 backdrop-blur-3xl shadow-sm shadow-blue-900/5 flex items-center justify-between px-6 h-20">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border-2 border-primary-fixed">
+<img alt="Profil Pengguna" class="w-full h-full object-cover" data-alt="Professional headshot of a smiling young businessman in a clean white office setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuwjuG6h28iXpROp0qEtv3zfa4OxL5FUFkCA102Pw2IaIhEKSkQDdeUWdCDwtlUwXwwUVocfz-YRlSwGPPwgnMIsgCjOiWmNNshUj0fpAGJu445LHUT0nSEtmumDyOnXJ0P5W7Tx_1cl1UklQH18RqK47j1NFpn_2UJZLkcC9cXIgE94ARVOXp_8k_d7nheHHUtm2zEoJijXKwjxrp_EGh4aQryLE3PNRk7K8BlQbdM1LtnXMubkP7KuJsM2mBWOW4iRpPq3v3oEsL"/>
+</div>
+<span class="text-blue-900 font-extrabold tracking-tighter font-headline text-2xl">CV. Nustech</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-200/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-slate-500" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="max-w-2xl mx-auto px-6 pt-32">
+<!-- Editorial Header -->
+<section class="mb-12">
+<span class="text-primary font-bold tracking-[0.2em] uppercase text-[10px] mb-2 block">Layanan Personalia</span>
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight leading-tight">Ajukan Izin</h1>
+<p class="text-on-surface-variant mt-2 max-w-md">Kirimkan permohonan ketidakhadiran Anda untuk ditinjau. Pastikan semua surat keterangan medis dilampirkan untuk izin Sakit.</p>
+</section>
+<form class="space-y-10">
+<!-- Leave Type Selection -->
+<div>
+<label class="font-headline font-bold text-lg mb-4 block">Tipe Izin</label>
+<div class="grid grid-cols-3 gap-3">
+<label class="cursor-pointer group">
+<input checked="" class="hidden peer" name="leave_type" type="radio" value="Sakit"/>
+<div class="flex flex-col items-center justify-center p-5 rounded-full bg-surface-container-low border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-fixed transition-all group-active:scale-95">
+<span class="material-symbols-outlined text-primary mb-1" data-icon="medical_services">medical_services</span>
+<span class="text-xs font-bold uppercase tracking-widest">Sakit</span>
+</div>
+</label>
+<label class="cursor-pointer group">
+<input class="hidden peer" name="leave_type" type="radio" value="Cuti"/>
+<div class="flex flex-col items-center justify-center p-5 rounded-full bg-surface-container-low border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-fixed transition-all group-active:scale-95">
+<span class="material-symbols-outlined text-primary mb-1" data-icon="beach_access">beach_access</span>
+<span class="text-xs font-bold uppercase tracking-widest">Cuti</span>
+</div>
+</label>
+<label class="cursor-pointer group">
+<input class="hidden peer" name="leave_type" type="radio" value="Izin"/>
+<div class="flex flex-col items-center justify-center p-5 rounded-full bg-surface-container-low border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-fixed transition-all group-active:scale-95">
+<span class="material-symbols-outlined text-primary mb-1" data-icon="info">info</span>
+<span class="text-xs font-bold uppercase tracking-widest">Izin</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Date Range Picker -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-surface-container-low p-8 rounded-[2rem]">
+<div class="space-y-2">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+                        Tanggal Mulai
+                    </label>
+<input class="w-full bg-surface-container-high border-none rounded-xl h-14 px-4 font-headline font-bold text-primary focus:ring-2 focus:ring-primary-container" type="date"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_month">calendar_month</span>
+                        Tanggal Selesai
+                    </label>
+<input class="w-full bg-surface-container-high border-none rounded-xl h-14 px-4 font-headline font-bold text-primary focus:ring-2 focus:ring-primary-container" type="date"/>
+</div>
+</div>
+<!-- Notes / Reason -->
+<div class="space-y-4">
+<label class="font-headline font-bold text-lg block">Alasan &amp; Catatan</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-[1.5rem] p-6 focus:ring-2 focus:ring-primary-container text-on-surface-variant placeholder:text-slate-400" placeholder="Jelaskan secara singkat alasan pengajuan izin Anda..." rows="4"></textarea>
+</div>
+<!-- Upload Area -->
+<div class="space-y-4">
+<label class="font-headline font-bold text-lg block">Dokumen Pendukung</label>
+<div class="relative group">
+<input class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" type="file"/>
+<div class="border-2 border-dashed border-outline-variant bg-surface-container-lowest rounded-[2rem] p-10 flex flex-col items-center text-center transition-all group-hover:bg-primary-fixed group-hover:border-primary">
+<div class="w-16 h-16 rounded-2xl bg-primary-container/10 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<p class="font-bold text-on-surface">Klik untuk unggah atau seret berkas</p>
+<p class="text-xs text-on-surface-variant mt-1">Surat Keterangan, Surat Izin, atau ID (PDF, JPG hingga 10MB)</p>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<div class="pt-6">
+<button class="w-full h-16 bg-primary text-on-primary rounded-full font-headline font-bold text-lg flex items-center justify-center gap-3 shadow-xl shadow-primary/20 active:scale-[0.98] transition-all hover:bg-primary-container" type="submit">
+                    Kirim Permohonan
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<p class="text-center mt-6 text-[10px] text-slate-400 font-bold uppercase tracking-widest">Permohonan biasanya ditinjau dalam 24 jam</p>
+</div>
+</form>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-slate-50/85 backdrop-blur-3xl z-50 rounded-t-3xl shadow-[0_-4px_40px_rgba(25,28,30,0.04)]">
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:text-blue-600 transition-all duration-150 active:scale-90 ease-out" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">Beranda</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:text-blue-600 transition-all duration-150 active:scale-90 ease-out" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="event_available">event_available</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">Kehadiran</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-100/50 text-blue-800 rounded-2xl px-5 py-2 transition-all duration-150 active:scale-90 ease-out" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="edit_calendar" style="font-variation-settings: 'FILL' 1;">edit_calendar</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">Izin</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:text-blue-600 transition-all duration-150 active:scale-90 ease-out" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="history">history</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">Riwayat</span>
+</a>
+</nav>
+</body></html>

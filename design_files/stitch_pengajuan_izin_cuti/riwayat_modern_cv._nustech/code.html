@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#b2c5ff",
+              "on-surface": "#191c1e",
+              "inverse-surface": "#2d3133",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#e0e3e5",
+              "surface": "#f7f9fb",
+              "primary-fixed": "#dae2ff",
+              "outline": "#737785",
+              "secondary-fixed-dim": "#b9c8da",
+              "surface-dim": "#d8dadc",
+              "tertiary-fixed": "#ffdf9a",
+              "on-secondary-fixed-variant": "#3a4857",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-background": "#191c1e",
+              "on-tertiary-fixed-variant": "#5a4300",
+              "tertiary-container": "#785a00",
+              "primary": "#0040a1",
+              "on-primary-fixed": "#001847",
+              "on-surface-variant": "#424654",
+              "surface-container-lowest": "#ffffff",
+              "secondary": "#526070",
+              "on-secondary-fixed": "#0e1d2a",
+              "tertiary-fixed-dim": "#f7be1d",
+              "error": "#ba1a1a",
+              "surface-container": "#eceef0",
+              "secondary-fixed": "#d5e4f7",
+              "on-primary-container": "#ccd8ff",
+              "primary-fixed-dim": "#b2c5ff",
+              "tertiary": "#5b4300",
+              "secondary-container": "#d5e4f7",
+              "on-primary": "#ffffff",
+              "background": "#f7f9fb",
+              "surface-container-low": "#f2f4f6",
+              "surface-bright": "#f7f9fb",
+              "primary-container": "#0056d2",
+              "on-primary-fixed-variant": "#0040a1",
+              "surface-container-high": "#e6e8ea",
+              "outline-variant": "#c3c6d6",
+              "inverse-on-surface": "#eff1f3",
+              "surface-tint": "#0056d2",
+              "on-secondary-container": "#586676",
+              "on-error-container": "#93000a",
+              "on-tertiary-fixed": "#251a00",
+              "on-secondary": "#ffffff",
+              "on-tertiary-container": "#ffd36f",
+              "surface-container-highest": "#e0e3e5"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-6 h-20 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container flex items-center justify-center">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Professional headshot of a young male employee in a clean office setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArI7GhBeilh6IYTsP0Wsikj1uiwmoBIeGDVE4ap-8_m9Rg_TWQo30cwfH6q_tlGERC_qYgr3OpCDvmsZuilLXmqm57PFgc7Vp5RP2iOtp41OHvkegnZZXPofgbdCkz2eYtazEi69TxGrVrJEWzEUzyUBd5nNWmBk2LRAE4sYlpZoSgIAuhMlyurCDm3la9QRVmrdQvh1_Nrnejp_5HVAMxwOaOXD5aylV8frVOLGDgkgaJ9jmSGTkZA5jX-TfBSxHafcdWKTW1aUw4"/>
+</div>
+<span class="text-2xl font-extrabold text-blue-800 dark:text-blue-200 font-['Manrope'] tracking-tight">Nustech</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors active:scale-95 duration-200 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-28 px-6 max-w-2xl mx-auto">
+<!-- Header Section -->
+<header class="mb-8">
+<h1 class="text-3xl font-extrabold text-on-surface mb-1 tracking-tight">Riwayat</h1>
+<p class="text-on-surface-variant font-medium">Ringkasan kehadiran Anda bulan ini</p>
+</header>
+<!-- Bento Grid Statistics -->
+<div class="grid grid-cols-2 gap-4 mb-10">
+<!-- Attendance Rate -->
+<div class="col-span-2 bg-surface-container-lowest p-6 rounded-[2rem] flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<span class="text-xs font-bold uppercase tracking-widest text-secondary opacity-70">Persentase Kehadiran</span>
+<div class="flex items-center gap-1 bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+                        +2.4%
+                    </div>
+</div>
+<div class="flex items-baseline gap-2 mt-4">
+<span class="text-6xl font-extrabold text-primary font-headline">98<span class="text-3xl font-bold opacity-40">%</span></span>
+<span class="text-sm font-semibold text-on-surface-variant mb-2">Sangat Baik</span>
+</div>
+</div>
+<!-- Average Time-In -->
+<div class="bg-surface-container-low p-5 rounded-[2rem] flex flex-col gap-4">
+<div class="w-10 h-10 bg-primary-container/20 rounded-xl flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<span class="block text-[10px] font-bold uppercase tracking-widest text-secondary mb-1">Rata-rata Masuk</span>
+<span class="text-xl font-bold text-on-surface">07:52</span>
+</div>
+</div>
+<!-- Leave Taken -->
+<div class="bg-surface-container-low p-5 rounded-[2rem] flex flex-col gap-4">
+<div class="w-10 h-10 bg-tertiary-container/20 rounded-xl flex items-center justify-center text-tertiary-container">
+<span class="material-symbols-outlined">event_note</span>
+</div>
+<div>
+<span class="block text-[10px] font-bold uppercase tracking-widest text-secondary mb-1">Total Izin</span>
+<span class="text-xl font-bold text-on-surface">2 <span class="text-sm font-normal opacity-60">Hari</span></span>
+</div>
+</div>
+</div>
+<!-- Daily Logs -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-bold text-on-surface">Log Harian</h2>
+<button class="text-primary font-bold text-sm flex items-center gap-1 hover:opacity-70 transition-opacity">
+                    Filter <span class="material-symbols-outlined text-sm">filter_list</span>
+</button>
+</div>
+<div class="space-y-6">
+<!-- Log Entry: Tepat Waktu -->
+<div class="group flex items-center gap-5 p-1 transition-all">
+<div class="flex flex-col items-center">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Sen</span>
+<span class="text-lg font-extrabold text-on-surface">24</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest p-5 rounded-[1.5rem] flex items-center justify-between">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-base font-bold text-on-surface">07:45 — 17:05</span>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">9j 20m • Kantor Pusat</span>
+</div>
+<div class="bg-green-100 text-green-700 px-3 py-1.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider">
+                            Tepat Waktu
+                        </div>
+</div>
+</div>
+<!-- Log Entry: Terlambat -->
+<div class="group flex items-center gap-5 p-1 transition-all">
+<div class="flex flex-col items-center opacity-60">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Jum</span>
+<span class="text-lg font-extrabold text-on-surface">21</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest p-5 rounded-[1.5rem] flex items-center justify-between">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-base font-bold text-on-surface">08:12 — 17:00</span>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">8j 48m • Remote</span>
+</div>
+<div class="bg-error-container text-on-error-container px-3 py-1.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider">
+                            Terlambat
+                        </div>
+</div>
+</div>
+<!-- Log Entry: Izin -->
+<div class="group flex items-center gap-5 p-1 transition-all">
+<div class="flex flex-col items-center opacity-60">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Kam</span>
+<span class="text-lg font-extrabold text-on-surface">20</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest p-5 rounded-[1.5rem] flex items-center justify-between">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-base font-bold text-on-surface">Cuti / Izin</span>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">Surat Dokter terlampir</span>
+</div>
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider">
+                            Izin Sakit
+                        </div>
+</div>
+</div>
+<!-- Log Entry: Tepat Waktu 2 -->
+<div class="group flex items-center gap-5 p-1 transition-all">
+<div class="flex flex-col items-center opacity-60">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Rab</span>
+<span class="text-lg font-extrabold text-on-surface">19</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest p-5 rounded-[1.5rem] flex items-center justify-between">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-base font-bold text-on-surface">07:50 — 17:15</span>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">9j 25m • Kantor Pusat</span>
+</div>
+<div class="bg-green-100 text-green-700 px-3 py-1.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider">
+                            Tepat Waktu
+                        </div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white/85 dark:bg-slate-950/85 backdrop-blur-2xl flex justify-around items-center px-4 pb-8 pt-4 rounded-t-[2rem] border-t border-slate-200/50 dark:border-slate-800/50 shadow-[0_-4px_20px_rgba(0,0,0,0.03)] dark:shadow-none">
+<!-- Dashboard Tab -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5 hover:text-blue-500 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest">Dashboard</span>
+</a>
+<!-- Attendance Tab -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5 hover:text-blue-500 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">fingerprint</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest">Attendance</span>
+</a>
+<!-- Leave Tab -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5 hover:text-blue-500 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">event_busy</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest">Leave</span>
+</a>
+<!-- History Tab (Active) -->
+<a class="flex flex-col items-center justify-center bg-blue-600 text-white rounded-2xl px-5 py-2.5 transition-all duration-300 active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest">History</span>
+</a>
+</nav>
+</body></html>

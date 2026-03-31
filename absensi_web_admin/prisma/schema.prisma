@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id            String   @id @default(uuid())
+  name          String
+  email         String   @unique
+  password      String
+  role          String   @default("STAFF") // STAFF or ADMIN
+  avatar        String?
+  phone       String?
+  department    String   @default("OFFICE")
+  jobRole     String?  // Title like "System Engineer"
+  joinDate      String?
+  deviceId      String?  @unique
+  faceEmbedding String?  // Stringified JSON of facial features
+  createdAt     DateTime @default(now())
+
+  attendances Attendance[]
+  leaves      LeaveRequest[]
+}
+
+model Attendance {
+  id        String   @id @default(uuid())
+  userId    String
+  type      String   // CHECK_IN or CHECK_OUT
+  timestamp DateTime @default(now())
+  location  String?
+  status    String   @default("ON_TIME") // ON_TIME or LATE
+  deviceId  String?
+  photo     String?
+  latitude  Float?
+  longitude Float?
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model LeaveRequest {
+  id        String   @id @default(uuid())
+  userId    String
+  type      String   // SICK, LEAVE, PERMIT
+  startDate DateTime
+  endDate   DateTime
+  reason    String
+  status    String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+}

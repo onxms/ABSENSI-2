@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Presensi Nustech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#b2c5ff",
+              "on-surface": "#191c1e",
+              "inverse-surface": "#2d3133",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#e0e3e5",
+              "surface": "#f7f9fb",
+              "primary-fixed": "#dae2ff",
+              "outline": "#737785",
+              "secondary-fixed-dim": "#b9c8da",
+              "surface-dim": "#d8dadc",
+              "tertiary-fixed": "#ffdf9a",
+              "on-secondary-fixed-variant": "#3a4857",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-background": "#191c1e",
+              "on-tertiary-fixed-variant": "#5a4300",
+              "tertiary-container": "#785a00",
+              "primary": "#0040a1",
+              "on-primary-fixed": "#001847",
+              "on-surface-variant": "#424654",
+              "surface-container-lowest": "#ffffff",
+              "secondary": "#526070",
+              "on-secondary-fixed": "#0e1d2a",
+              "tertiary-fixed-dim": "#f7be1d",
+              "error": "#ba1a1a",
+              "surface-container": "#eceef0",
+              "secondary-fixed": "#d5e4f7",
+              "on-primary-container": "#ccd8ff",
+              "primary-fixed-dim": "#b2c5ff",
+              "tertiary": "#5b4300",
+              "secondary-container": "#d5e4f7",
+              "on-primary": "#ffffff",
+              "background": "#f7f9fb",
+              "surface-container-low": "#f2f4f6",
+              "surface-bright": "#f7f9fb",
+              "primary-container": "#0056d2",
+              "on-primary-fixed-variant": "#0040a1",
+              "surface-container-high": "#e6e8ea",
+              "outline-variant": "#c3c6d6",
+              "inverse-on-surface": "#eff1f3",
+              "surface-tint": "#0056d2",
+              "on-secondary-container": "#586676",
+              "on-error-container": "#93000a",
+              "on-tertiary-fixed": "#251a00",
+              "on-secondary": "#ffffff",
+              "on-tertiary-container": "#ffd36f",
+              "surface-container-highest": "#e0e3e5"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-surface antialiased min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none h-20 flex justify-between items-center px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="Professional portrait of a male employee with a clean corporate background, soft studio lighting, sharp focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLmVN10yZRmiAX6JScxuga-OTz1jC97OecJdrI3pXqRMxUQqOdjO1Mcb8fiQI4NhHxaGcSTUpUONu4bAOSNFmn_ACiWbxxCIRqAmrZxRUeDAOs2ERhB-FvTZh1eIecU3Vp0eIzaqfIPf5nRjlfIGtaXlG9CALLompO2fClDbQ35ZYtypTm8iOWCNkLu4ldBf-B7yqv8SVr6mZ0nJCCv3qB5D8569jxe5mp9PlOu8wIDjVPfkiMTFBixN94BZjCcCK7OtUKzPuKzPqq"/>
+</div>
+<div class="flex flex-col">
+<span class="text-2xl font-extrabold text-blue-800 dark:text-blue-200 font-headline tracking-tight">Nustech</span>
+<span class="text-[10px] text-secondary font-semibold uppercase tracking-widest">Attendance System</span>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-blue-700 dark:text-blue-400" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="pt-28 px-6 max-w-2xl mx-auto">
+<!-- Digital Clock Moment -->
+<section class="mb-10 text-center md:text-left">
+<div class="inline-flex items-center px-4 py-1.5 rounded-full bg-secondary-container mb-4">
+<span class="material-symbols-outlined text-on-secondary-container text-sm mr-2" data-icon="calendar_today">calendar_today</span>
+<span class="text-on-secondary-container font-label font-semibold text-xs uppercase tracking-wider">Senin, 23 Oktober 2023</span>
+</div>
+<h1 class="font-headline text-6xl md:text-8xl font-extrabold tracking-tighter text-primary">
+                08:42<span class="text-3xl font-bold ml-1 text-outline">24</span>
+</h1>
+<p class="mt-2 text-secondary font-medium italic">Waktu Indonesia Barat (WIB)</p>
+</section>
+<!-- Status Card -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+<div class="bg-surface-container-lowest p-6 rounded-[2rem] shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex items-center justify-between">
+<div>
+<p class="text-secondary text-xs font-bold uppercase tracking-widest mb-1">Status Lokasi</p>
+<h3 class="font-headline text-xl font-bold text-on-surface">Dalam Jangkauan</h3>
+</div>
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-[2rem] shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex items-center justify-between">
+<div>
+<p class="text-secondary text-xs font-bold uppercase tracking-widest mb-1">Shift Kerja</p>
+<h3 class="font-headline text-xl font-bold text-on-surface">Pagi (08:00 - 17:00)</h3>
+</div>
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant text-2xl" data-icon="schedule">schedule</span>
+</div>
+</div>
+</div>
+<!-- Map Section (Asymmetric) -->
+<section class="mb-8 group">
+<div class="relative w-full h-80 rounded-[2.5rem] overflow-hidden bg-surface-container shadow-xl">
+<img class="w-full h-full object-cover" data-alt="Modern satellite map view of a city grid with blue and cyan aesthetic overlays and UI markers" data-location="Jakarta" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoazZlvrjIhQXiwM3sbceYVV2wYhCby__pue17bMibAPHbSycvyLvU4sU8wAwcdZAKWxHDTJKn-VWPHjOSIP-g1SzhCEiqUPz0Ty0lzwoZXC1WCebZ0UA-5Upjn9lcxbnmvJdLS2_ZelIQ-o8ubA5RUkxVI8ZXyj3BASZmRgn_MkClsDf3AuY6WM3YiEvZAHS8mY6NmdUuZCiL-c7HVDZ19UJHkIOCw-7tWc_WLpvqPDAeVf4zeHPD01miFjXxDMn1zTrlaFYKUQcz"/>
+<!-- Floating Map Overlays -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+<div class="absolute top-6 left-6 bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl flex items-center shadow-lg">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse mr-2"></span>
+<span class="text-on-surface font-bold text-sm">Zona Markas Besar</span>
+</div>
+<div class="absolute bottom-6 left-6 right-6">
+<div class="bg-white/90 backdrop-blur-xl p-4 rounded-[1.5rem] flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white" data-icon="location_on" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div class="overflow-hidden">
+<p class="text-xs text-secondary font-bold uppercase tracking-tighter">Lokasi Anda Saat Ini</p>
+<p class="text-on-surface font-semibold text-sm truncate">Jl. Sudirman Kav 21, Jakarta Selatan</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Attendance Actions -->
+<section class="flex flex-col gap-4">
+<button class="group relative w-full bg-primary py-6 rounded-[2.5rem] flex flex-col items-center justify-center gap-2 overflow-hidden active:scale-[0.98] transition-all duration-300">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container to-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative z-10 w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="fingerprint">fingerprint</span>
+</div>
+<span class="relative z-10 text-white font-headline text-xl font-bold tracking-wide">Konfirmasi Kehadiran</span>
+<span class="relative z-10 text-blue-200 text-xs font-medium tracking-widest uppercase">Tap untuk Presensi Masuk</span>
+</button>
+<div class="grid grid-cols-2 gap-4">
+<button class="bg-surface-container-high py-4 rounded-3xl flex items-center justify-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-secondary" data-icon="history">history</span>
+<span class="text-on-surface font-bold text-sm">Log Harian</span>
+</button>
+<button class="bg-surface-container-high py-4 rounded-3xl flex items-center justify-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-secondary" data-icon="help">help</span>
+<span class="text-on-surface font-bold text-sm">Bantuan</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-4 bg-white/85 dark:bg-slate-950/85 backdrop-blur-2xl rounded-t-[2rem] border-t border-slate-200/50 dark:border-slate-800/50 shadow-[0_-4px_20px_rgba(0,0,0,0.03)]">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5 transition-transform active:scale-90 hover:text-blue-500" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-600 text-white rounded-2xl px-5 py-2.5 transition-all duration-300 active:scale-90 shadow-lg shadow-blue-200" href="#">
+<span class="material-symbols-outlined" data-icon="fingerprint" style="font-variation-settings: 'FILL' 1;">fingerprint</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest mt-1">Attendance</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5 transition-transform active:scale-90 hover:text-blue-500" href="#">
+<span class="material-symbols-outlined" data-icon="event_busy">event_busy</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest mt-1">Leave</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5 transition-transform active:scale-90 hover:text-blue-500" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest mt-1">History</span>
+</a>
+</nav>
+</body></html>
