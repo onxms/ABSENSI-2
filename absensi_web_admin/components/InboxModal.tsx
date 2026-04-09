@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface InboxModalProps {
   isOpen: boolean;
@@ -10,29 +10,67 @@ interface InboxModalProps {
 export function InboxModal({ isOpen, onClose }: InboxModalProps) {
   const [message, setMessage] = useState('');
   const [recipientType, setRecipientType] = useState<'ALL' | 'INDIVIDUAL'>('INDIVIDUAL');
-  const [selectedStaff, setSelectedStaff] = useState('Budi Santoso');
+  const [employees, setEmployees] = useState<{id: string, name: string}[]>([]);
+  const [selectedStaff, setSelectedStaff] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [isLoadingEmployees, setIsLoadingEmployees] = useState(false);
 
-  const staffList = [
-    "Budi Santoso", "Nata Nael", "Siti Aminah", "Andi Wijaya", "Rina Pratama"
-  ];
+  useEffect(() => {
+    if (isOpen) {
+      fetchEmployees();
+    }
+  }, [isOpen]);
+
+  const fetchEmployees = async () => {
+    setIsLoadingEmployees(true);
+    try {
+      const res = await fetch('/api/employees');
+      const data = await res.json();
+      if (Array.isArray(data)) {
+        setEmployees(data);
+        if (data.length > 0) setSelectedStaff(data[0].id);
+      }
+    } catch (error) {
+      console.error('Failed to fetch employees:', error);
+    } finally {
+      setIsLoadingEmployees(false);
+    }
+  };
 
   if (!isOpen) return null;
 
-  const handleSendMessage = () => {
+  const handleSendMessage = async () => {
     if (!message.trim()) return;
     
     setIsSending(true);
-    setTimeout(() => {
+    try {
+      // Logic to send notification to database
+      const res = await fetch('/api/notifications', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          recipientType,
+          recipientId: recipientType === 'INDIVIDUAL' ? selectedStaff : 'ALL',
+          title: 'PESAN ADMIN',
+          message: message,
+          type: 'ADMIN_MESSAGE'
+        })
+      });
+
+      if (res.ok) {
+        setIsSuccess(true);
+        setTimeout(() => {
+          setIsSuccess(false);
+          setMessage('');
+          onClose();
+        }, 2000);
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
       setIsSending(false);
-      setIsSuccess(true);
-      setTimeout(() => {
-        setIsSuccess(false);
-        setMessage('');
-        onClose();
-      }, 2000);
-    }, 1500);
+    }
   };
 
   return (
@@ -69,7 +107,7 @@ export function InboxModal({ isOpen, onClose }: InboxModalProps) {
                    <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" /></svg>
                 </div>
                 <h3 className="text-xl font-bold text-slate-800">Pesan Terkirim</h3>
-                <p className="text-sm text-slate-400 mt-2">Log pengiriman telah disimpan.</p>
+                <p className="text-sm text-slate-400 mt-2">Pemberitahuan telah masuk ke perangkat tim.</p>
              </div>
            ) : (
              <>
@@ -81,16 +119,18 @@ export function InboxModal({ isOpen, onClose }: InboxModalProps) {
                         <select 
                           value={selectedStaff}
                           onChange={(e) => setSelectedStaff(e.target.value)}
-                          disabled={recipientType === 'ALL'}
+                          disabled={recipientType === 'ALL' || isLoadingEmployees}
                           className={`w-full bg-white border border-slate-200 rounded-2xl px-6 py-4 text-sm font-bold text-slate-700 outline-none focus:border-indigo-500 transition-all appearance-none cursor-pointer ${recipientType === 'ALL' ? 'opacity-50 cursor-not-allowed bg-slate-50' : ''}`}
                         >
                            {recipientType === 'ALL' ? (
-                             <option>Seluruh Tim (14 Staff)</option>
+                             <option>Semua Karyawan ({employees.length} Orang)</option>
+                           ) : isLoadingEmployees ? (
+                             <option>Sedang memuat data...</option>
                            ) : (
-                             staffList.map(name => <option key={name} value={name}>{name}</option>)
+                             employees.map(user => <option key={user.id} value={user.id}>{user.name}</option>)
                            )}
                         </select>
-                        {recipientType === 'INDIVIDUAL' && (
+                        {recipientType === 'INDIVIDUAL' && !isLoadingEmployees && (
                           <div className="absolute inset-y-0 right-0 pr-6 flex items-center pointer-events-none text-slate-400">
                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" /></svg>
                           </div>
@@ -112,7 +152,7 @@ export function InboxModal({ isOpen, onClose }: InboxModalProps) {
 
                <button 
                  onClick={handleSendMessage}
-                 disabled={!message.trim() || isSending}
+                 disabled={!message.trim() || isSending || (recipientType === 'INDIVIDUAL' && !selectedStaff)}
                  className="w-full py-5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-100 text-white font-black rounded-2xl shadow-lg shadow-indigo-600/20 transition-all flex items-center justify-center gap-3 active:scale-[0.98]"
                >
                   {isSending ? (

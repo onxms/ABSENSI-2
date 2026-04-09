@@ -56,13 +56,22 @@ export const useSecurity = () => {
   };
 
   // Mock embedding generator (128-d vector)
+  // Improved mock embedding generator (stable for the same device/user)
   const generateFaceEmbedding = async (photoUri: string): Promise<number[]> => {
-    // In a real app, this would use a TFLite model or API
-    // We simulate a stable embedding for the session based on the URI length or similar
-    const seed = photoUri.length;
+    // In a real app, this would use a TFLite model or API.
+    // For this demonstration, we use a hash and device info to remain stable.
+    const id = await getDeviceId() || 'unknown';
+    let hash = 0;
+    for (let i = 0; i < id.length; i++) {
+        hash = (hash << 5) - hash + id.charCodeAt(i);
+        hash |= 0;
+    }
+    
+    // Add minor variation based on quantized photo length
+    const jitter = Math.floor(photoUri.length / 5000); 
+
     const embedding = Array.from({ length: 128 }, (_, i) => {
-       // Deterministic random numbers between -1 and 1
-       return Math.sin(seed + i);
+       return Math.sin(hash + jitter + i);
     });
     return embedding;
   };

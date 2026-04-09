@@ -1,12 +1,29 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { InboxModal } from './InboxModal';
 import { NotificationModal } from './NotificationModal';
 
 export function Header() {
   const [isInboxOpen, setIsInboxOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const TEST_USER_ID = '10f2998f-ab62-4bee-8694-324d682dd242';
+
+  useEffect(() => {
+    const fetchUnread = async () => {
+      try {
+        const res = await fetch(`/api/notifications?userId=${TEST_USER_ID}`);
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          setUnreadCount(data.filter((n: any) => !n.isRead).length);
+        }
+      } catch (e) {}
+    };
+    fetchUnread();
+    const interval = setInterval(fetchUnread, 30000); // 30s
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <>
@@ -60,7 +77,11 @@ export function Header() {
              className="relative w-11 h-11 flex items-center justify-center text-slate-500 hover:bg-white/60 hover:text-blue-600 rounded-xl transition-all border border-transparent hover:border-white active:scale-95 group/noti"
            >
               <svg className="w-6 h-6 outline-none group-hover/noti:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
-              <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 border-2 border-white rounded-full"></span>
+              {unreadCount > 0 && (
+                <span className="absolute top-1 right-1 min-w-[18px] h-[18px] bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center px-1 border-2 border-white shadow-sm ring-2 ring-white">
+                  {unreadCount > 99 ? '99+' : unreadCount}
+                </span>
+              )}
            </button>
            <button 
              onClick={() => setIsInboxOpen(true)}

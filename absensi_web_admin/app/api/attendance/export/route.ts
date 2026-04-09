@@ -5,18 +5,19 @@ import { format } from 'date-fns';
 export async function GET() {
   try {
     const attendances = await prisma.attendance.findMany({
-      orderBy: { timestamp: 'desc' },
+      orderBy: { date: 'desc' },
       include: { user: true },
     });
 
-    const headers = ['Nama Karyawan', 'Tipe', 'Waktu', 'Tanggal', 'Lokasi', 'Status'];
+    const headers = ['Nama Karyawan', 'Tanggal', 'Check In', 'Status In', 'Check Out', 'Status Out', 'Lokasi'];
     const rows = attendances.map(item => [
       item.user.name,
-      item.type === 'CHECK_IN' ? 'Check In' : 'Check Out',
-      format(item.timestamp, 'HH:mm'),
-      format(item.timestamp, 'yyyy-MM-dd'),
-      item.location || 'N/A',
-      item.status === 'ON_TIME' ? 'Tepat Waktu' : 'Terlambat'
+      item.date,
+      item.checkInTime ? format(new Date(item.checkInTime), 'HH:mm') : '-',
+      item.checkInStatus === 'ON_TIME' ? 'Tepat Waktu' : 'Terlambat',
+      item.checkOutTime ? format(new Date(item.checkOutTime), 'HH:mm') : '-',
+      item.checkOutTime ? (item.checkOutStatus === 'ON_TIME' ? 'Tepat Waktu' : 'Terlambat') : '-',
+      (item.checkOutLocation || item.checkInLocation || 'N/A').replace(/,/g, ' ')
     ]);
 
     const csvContent = [

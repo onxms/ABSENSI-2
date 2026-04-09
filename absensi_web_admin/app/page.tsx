@@ -10,86 +10,129 @@ export default async function AdminDashboard() {
   
   const attendances = await prisma.attendance.findMany({
     take: 5,
-    orderBy: { timestamp: 'desc' },
+    orderBy: { date: 'desc' },
     include: { user: true },
   });
+
+  const swapHistory = await prisma.leaveRequest.findMany({
+    where: { 
+      type: 'DAY_SWAP',
+      status: 'APPROVED' 
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 5,
+    include: { user: true }
+  });
+
+  const todayStr = new Date().toISOString().split('T')[0];
+
+  const todayStats = await prisma.attendance.groupBy({
+    by: ['checkInStatus'],
+    where: { date: todayStr },
+    _count: true,
+  });
+
+  const totalToday = todayStats.reduce((acc, curr) => acc + curr._count, 0);
+  const onTimeToday = todayStats.find(s => s.checkInStatus === 'ON_TIME')?._count || 0;
+  const lateToday = todayStats.find(s => s.checkInStatus === 'LATE')?._count || 0;
 
   return (
     <div className="max-w-7xl mx-auto space-y-10">
       <Header />
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Total Staff */}
-        <div className="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-[0_4px_30px_rgba(0,0,0,0.02)] flex flex-col justify-between h-48">
-          <div className="flex justify-between items-start">
-            <div className="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
-            </div>
-            <div className="text-right">
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none">Total Staff</p>
-            </div>
-          </div>
-          <div>
-            <h3 className="text-4xl font-bold text-slate-900">{staffCount}</h3>
-            <p className="text-xs text-slate-400 font-medium mt-1">+{staffCount > 0 ? 4 : 0} since last month</p>
-          </div>
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="bg-white/60 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/50 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:scale-[1.02] transition-transform cursor-pointer overflow-hidden group">
+           <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-125 transition-transform">
+              <svg className="w-20 h-20" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a7 7 0 00-7 7v1h11v-1a7 7 0 00-7-7z" /></svg>
+           </div>
+           <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1.5 pl-1">Kehadiran Hari Ini</p>
+           <h3 className="text-4xl font-black text-[#1e293b]">{totalToday}</h3>
+           <div className="flex items-center gap-2 mt-3 bg-green-50 w-fit px-3 py-1 rounded-full border border-green-100/50">
+              <span className="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+              <p className="text-[10px] font-bold text-green-600 uppercase">Live Updates</p>
+           </div>
         </div>
 
-        {/* On Leave */}
-        <div className="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-[0_4px_30px_rgba(0,0,0,0.02)] flex flex-col justify-between h-48">
-          <div className="flex justify-between items-start">
-            <div className="w-12 h-12 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-500">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-            </div>
-            <div className="text-right">
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none">On Leave</p>
-            </div>
-          </div>
-          <div>
-            <h3 className="text-4xl font-bold text-slate-900">{activeLeaves}</h3>
-            <p className="text-xs text-slate-400 font-medium mt-1">{activeLeaves > 0 ? 3 : 0} returning tomorrow</p>
-          </div>
+        <div className="bg-white/60 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/50 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:scale-[1.02] transition-transform cursor-pointer">
+           <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1.5 pl-1">On Time</p>
+           <h3 className="text-4xl font-black text-emerald-500">{onTimeToday}</h3>
+           <p className="text-[10px] text-slate-400 font-bold mt-3 pl-1 uppercase tracking-wider">Target: 100%</p>
         </div>
 
-        {/* Attendance Rate */}
-        <div className="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-[0_4px_30px_rgba(0,0,0,0.02)] flex flex-col justify-between h-48">
-          <div className="flex justify-between items-start">
-            <div className="w-12 h-12 bg-[#ecf2ff] rounded-2xl flex items-center justify-center text-[#4070ff]">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            </div>
-            <div className="text-right">
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none">Attendance Rate</p>
-            </div>
-          </div>
-          <div>
-            <h3 className="text-4xl font-bold text-slate-900">94%</h3>
-            <div className="w-full bg-slate-100 h-1.5 rounded-full mt-4 overflow-hidden">
-               <div className="bg-[#1e293b] h-full w-[94%]" />
-            </div>
-          </div>
+        <div className="bg-white/60 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/50 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:scale-[1.02] transition-transform cursor-pointer">
+           <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1.5 pl-1">Terlambat</p>
+           <h3 className="text-4xl font-black text-orange-400">{lateToday}</h3>
+           <p className="text-[10px] text-slate-400 font-bold mt-3 pl-1 uppercase tracking-wider">{lateToday > 0 ? "⚠️ Perlu Ditinjau" : "✅ Bagus Sekali"}</p>
+        </div>
+
+        <div className="bg-[#1e293b] p-8 rounded-[2.5rem] shadow-[0_20px_40px_rgba(30,41,59,0.2)] hover:scale-[1.02] transition-transform cursor-pointer flex flex-col justify-center overflow-hidden relative group">
+           <div className="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-110 transition-transform">
+              <svg className="w-24 h-24 text-white" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
+           </div>
+           <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1 pl-1">Daily Rate</p>
+           <h3 className="text-5xl font-black text-white">{totalToday > 0 ? Math.round((onTimeToday/totalToday)*100) : 0}%</h3>
+           <p className="text-[10px] text-slate-500 font-bold mt-2 pl-1 uppercase tracking-wider">Kehadiran Hari Ini</p>
         </div>
       </div>
 
-      {/* Main Grid: Activity and Approvals */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {/* Main Grid: Activity, Approvals, and Swap History */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Field Work: Kunjungan */}
-        <div className="space-y-4 text-left">
+        <div className="space-y-4 text-left flex flex-col">
           <div className="px-2 text-left">
              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Monitoring</p>
              <h2 className="text-xl font-black text-[#1e293b] uppercase">KUNJUNGAN</h2>
           </div>
           
-          <VisitsCard />
+          <div className="flex-1">
+             <VisitsCard />
+          </div>
         </div>
 
         {/* Management: Pengajuan Izin */}
-        <div className="space-y-4 text-left">
+        <div className="space-y-4 text-left flex flex-col">
           <div className="px-2 text-left">
              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Manajemen</p>
              <h2 className="text-xl font-black text-[#1e293b] uppercase">PENGAJUAN IZIN</h2>
           </div>
-          <ApprovalsCard />
+          <div className="flex-1">
+             <ApprovalsCard />
+          </div>
+        </div>
+
+        {/* Log: Riwayat Tukar Jadwal */}
+        <div className="space-y-4 text-left flex flex-col">
+          <div className="px-2 text-left">
+             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Log Sistem</p>
+             <h2 className="text-xl font-black text-[#1e293b] uppercase">RIWAYAT TUKAR JADWAL</h2>
+          </div>
+          
+          <div className="flex-1 bg-white rounded-[2rem] border border-slate-100 shadow-[0_8px_30px_rgba(0,0,0,0.04)] p-2">
+             {swapHistory.length === 0 ? (
+               <div className="p-8 h-full flex items-center justify-center text-slate-400 text-[10px] font-bold uppercase tracking-widest font-outfit">Belum ada riwayat pertukaran</div>
+             ) : (
+               <div className="flex flex-col">
+                 {swapHistory.map((swap, i) => (
+                   <div key={swap.id} className={`flex items-center justify-between p-4 ${i !== swapHistory.length - 1 ? 'border-b border-slate-50' : ''}`}>
+                     <div className="flex items-center gap-4">
+                       <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-500 shadow-inner">
+                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
+                       </div>
+                       <div>
+                         <p className="text-sm font-bold text-[#1e293b] leading-tight">{swap.user.name}</p>
+                         <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-0.5 truncate max-w-[120px]">{swap.reason}</p>
+                       </div>
+                     </div>
+                     <div className="text-right">
+                       <p className="text-[10px] font-black text-emerald-500 uppercase tracking-tight">Disetujui</p>
+                       <p className="text-[9px] font-medium text-slate-400 mt-0.5">{new Date(swap.createdAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'short' })}</p>
+                     </div>
+                   </div>
+                 ))}
+               </div>
+             )}
+          </div>
         </div>
       </div>
 

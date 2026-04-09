@@ -55,9 +55,12 @@ export const FaceVerification = ({ isVisible, onClose, onVerified }: FaceVerific
     try {
       const photo = await cameraRef.current.takePictureAsync({
         quality: 0.5,
+        base64: true,
       });
-      if (photo?.uri) {
-        onVerified(photo.uri);
+      if (photo?.base64) {
+        onVerified(`data:image/jpeg;base64,${photo.base64}`);
+      } else if (photo?.uri) {
+        onVerified(photo.uri); // fallback
       }
     } catch (e) {
       console.error('Capture failed', e);

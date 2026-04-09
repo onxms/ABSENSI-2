@@ -20,36 +20,115 @@ model User {
   joinDate      String?
   deviceId      String?  @unique
   faceEmbedding String?  // Stringified JSON of facial features
+  leaveBalance  Int      @default(0)
   createdAt     DateTime @default(now())
 
   attendances Attendance[]
   leaves      LeaveRequest[]
+  schedules   Schedule[]
+  notifications Notification[]
+  visits        Visit[]
+  logbooks      Logbook[]
 }
 
 model Attendance {
-  id        String   @id @default(uuid())
-  userId    String
-  type      String   // CHECK_IN or CHECK_OUT
-  timestamp DateTime @default(now())
-  location  String?
-  status    String   @default("ON_TIME") // ON_TIME or LATE
-  deviceId  String?
-  photo     String?
-  latitude  Float?
-  longitude Float?
+  id               String   @id @default(uuid())
+  userId           String
+  date             String   // Format: yyyy-MM-dd
+  
+  // Check-In Data
+  checkInTime      DateTime @default(now())
+  checkInLocation  String?
+  checkInStatus    String   @default("ON_TIME") // ON_TIME or LATE
+  checkInPhoto     String?
+  checkInLat       Float?
+  checkInLong      Float?
+  
+  // Check-Out Data
+  checkOutTime     DateTime?
+  checkOutLocation String?
+  checkOutStatus   String?   @default("ON_TIME")
+  checkOutPhoto    String?
+  checkOutReason   String?   // Alasan absen diluar area atau terlambat
+  checkOutLat      Float?
+  checkOutLong     Float?
+  
+  deviceId         String?
 
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, date])
 }
 
 model LeaveRequest {
-  id        String   @id @default(uuid())
-  userId    String
-  type      String   // SICK, LEAVE, PERMIT
-  startDate DateTime
-  endDate   DateTime
-  reason    String
-  status    String   @default("PENDING") // PENDING, APPROVED, REJECTED
-  createdAt DateTime @default(now())
+  id          String   @id @default(uuid())
+  userId      String
+  type        String   // SICK, LEAVE, PERMIT, DAY_SWAP
+  startDate   DateTime
+  endDate     DateTime
+  reason      String
+  attachment  String?  // URL or path to the uploaded file
+  status      String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  checkInTime DateTime? // Locked time for late permissions
+  createdAt   DateTime @default(now())
 
   user      User     @relation(fields: [userId], references: [id])
+}
+
+model Schedule {
+  id        String   @id @default(uuid())
+  userId    String
+  date      String   // Format: yyyy-MM-dd
+  shift     String   // P, S, M, OFF, C, T
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, date])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String
+  message   String
+  type      String   // SCHEDULE_REMINDER, SCHEDULE_EXCHANGE, ADMIN_MESSAGE, LEAVE_STATUS
+  payload   String?  // JSON string for extra data
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+model Visit {
+  id              String   @id @default(uuid())
+  userId          String
+  instansi        String
+  pic             String
+  kegiatan        String
+  kendala         String?
+  penyelesaian    String?
+  photos          String?  // JSON string array of photo paths
+  additionalStaff String?  // Multiple technician names
+  latitude        Float?
+  longitude       Float?
+  createdAt       DateTime @default(now())
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+model Logbook {
+  id           String   @id @default(uuid())
+  userId       String
+  date         String   // Format: yyyy-MM-dd
+  deskripsi    String   // Deskripsi pekerjaan
+  hasilKerja   String   // Hasil kerja
+  kendala      String?  // Kendala (opsional)
+  durasi       String?  // Durasi pengerjaan (misal: "8 Jam")
+  photo        String?  // Foto pekerjaan
+  category     String?  // Optional category e.g. "Support", "Development"
+  createdAt    DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, date])
 }

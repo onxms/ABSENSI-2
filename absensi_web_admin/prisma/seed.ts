@@ -29,13 +29,42 @@ async function main() {
         name: emp.name,
         email: emp.email,
         password: 'password123',
-        role: 'STAFF',
+        role: emp.name === 'Galuh Zakiyatun' ? 'ADMIN' : 'STAFF',
         jobRole: emp.jobRole,
         department: emp.department,
         phone: emp.phone,
         joinDate: new Date().toISOString().split('T')[0],
       },
     });
+  }
+
+  console.log('Seeding logbooks...');
+  const staff = await prisma.user.findMany({ where: { role: 'STAFF' } });
+  const today = new Date();
+  
+  for (let i = 0; i < 3; i++) {
+    const date = new Date(today);
+    date.setDate(date.getDate() - i);
+    const dateStr = date.toISOString().split('T')[0];
+    
+    for (const member of staff) {
+      // Not everyone fills every day (simulating reality)
+      if (Math.random() > 0.1) {
+        await prisma.logbook.upsert({
+          where: { userId_date: { userId: member.id, date: dateStr } },
+          update: {},
+          create: {
+            userId: member.id,
+            date: dateStr,
+            deskripsi: `Mengerjakan tugas rutin sebagai ${member.jobRole}. Melakukan monitoring sistem dan koordinasi tim.`,
+            hasilKerja: `Laporan selesai 100%. Semua sistem berjalan normal.`,
+            kendala: Math.random() > 0.7 ? "Koneksi internet sempat tidak stabil di sore hari." : null,
+            durasi: "8 JAM",
+            category: member.department === 'NOC' ? "Support" : (member.department === 'ENGINEER' ? "Maintenance" : "Development")
+          }
+        });
+      }
+    }
   }
 
   console.log('Seeding completed!');

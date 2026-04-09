@@ -13,9 +13,11 @@ export default function RegisterScreen() {
   const [deviceId, setDeviceId] = useState('');
   const [showFaceModal, setShowFaceModal] = useState(false);
   const [photos, setPhotos] = useState<string[]>([]);
+  const [biometricVerified, setBiometricVerified] = useState(false);
+  const [verifyingBiometric, setVerifyingBiometric] = useState(false);
   
   const router = useRouter();
-  const { getDeviceId, generateFaceEmbedding } = useSecurity();
+  const { getDeviceId, generateFaceEmbedding, authenticateWithBiometrics } = useSecurity();
 
   useEffect(() => {
     getDeviceId().then(id => setDeviceId(id || ''));
@@ -35,13 +37,30 @@ export default function RegisterScreen() {
       Alert.alert('Lanjut', `Foto ke-${photos.length + 2} diperlukan (Total 3-5).`);
     } else {
       setShowFaceModal(false);
-      Alert.alert('Selesai', 'Data wajah telah diambil. Silakan Submit Pendaftaran.');
+      Alert.alert('Selesai', 'Data wajah telah diambil. Silakan Verifikasi Sidik Jari Anda.');
     }
+  };
+
+  const handleBiometricVerify = async () => {
+    setVerifyingBiometric(true);
+    const res = await authenticateWithBiometrics('Verifikasi untuk registrasi perangkat');
+    if (res.success) {
+      setBiometricVerified(true);
+      Alert.alert('Sukses', 'Biometrik berhasil diverifikasi!');
+    } else {
+      Alert.alert('Gagal', res.error || 'Gagal verifikasi biometrik.');
+    }
+    setVerifyingBiometric(false);
   };
 
   const handleRegister = async () => {
     if (photos.length < 3) {
       Alert.alert('Error', 'Minimal ambil 3 foto wajah untuk pendaftaran.');
+      return;
+    }
+
+    if (!biometricVerified) {
+      Alert.alert('Error', 'Silakan verifikasi sidik jari terlebih dahulu.');
       return;
     }
 
@@ -135,10 +154,36 @@ export default function RegisterScreen() {
             <Text className="text-slate-600 font-black uppercase text-xs tracking-widest">Ambil Foto Wajah</Text>
           </TouchableOpacity>
 
+          <View className="flex-row items-center justify-between mt-4">
+            <Text className="text-xs font-black text-slate-400 uppercase tracking-widest">Biometric Security</Text>
+            <Text className={`text-xs font-bold ${biometricVerified ? 'text-emerald-600' : 'text-rose-500'}`}>
+              {biometricVerified ? 'TERVERIFIKASI' : 'BELUM VERIFIKASI'}
+            </Text>
+          </View>
+
+          <TouchableOpacity 
+            onPress={handleBiometricVerify}
+            disabled={verifyingBiometric || photos.length < 3}
+            className={`w-full p-6 rounded-[2rem] border-2 border-dashed items-center justify-center gap-2 ${
+              biometricVerified ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'
+            } ${photos.length < 3 ? 'opacity-50' : 'opacity-100'}`}
+          >
+            {verifyingBiometric ? (
+              <ActivityIndicator color="#64748b" />
+            ) : (
+              <>
+                <Text className="text-3xl">{biometricVerified ? '✅' : '☝️'}</Text>
+                <Text className={`font-black uppercase text-xs tracking-widest ${biometricVerified ? 'text-emerald-600' : 'text-slate-600'}`}>
+                  {biometricVerified ? 'Sidik Jari Oke' : 'Verifikasi Sidik Jari'}
+                </Text>
+              </>
+            )}
+          </TouchableOpacity>
+
           <TouchableOpacity 
             onPress={handleRegister}
-            disabled={loading || !deviceId || photos.length < 3}
-            className={`w-full ${loading || photos.length < 3 ? 'bg-slate-300' : 'bg-[#0040a1]'} p-6 rounded-3xl items-center mt-6 shadow-xl shadow-blue-900/20`}
+            disabled={loading || !deviceId || photos.length < 3 || !biometricVerified}
+            className={`w-full ${loading || photos.length < 3 || !biometricVerified ? 'bg-slate-300' : 'bg-[#0040a1]'} p-6 rounded-3xl items-center mt-6 shadow-xl shadow-blue-900/20`}
           >
             {loading ? (
               <ActivityIndicator color="white" />
